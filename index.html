@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espresso Dial-In Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Espresso Dial-In Simulator</h1>
+      <p class="tagline">Change the recipe, pull a shot, and see how it would taste. No beans wasted.</p>
+    </header>
+
+    <section class="machine" aria-label="Espresso machine">
+      <svg viewBox="0 0 320 290" role="img" aria-labelledby="machineTitle">
+        <title id="machineTitle">Animated espresso machine pouring into a cup</title>
+        <defs>
+          <clipPath id="cupClip">
+            <path d="M117 202 L203 202 L194 260 L126 260 Z"/>
+          </clipPath>
+        </defs>
+        <rect class="m-body" x="40" y="8" width="240" height="72" rx="12"/>
+        <rect class="m-screen" x="110" y="24" width="100" height="40" rx="6"/>
+        <text id="timer" class="m-timer" x="160" y="52" text-anchor="middle">0.0 s</text>
+        <rect class="m-head" x="128" y="80" width="64" height="14"/>
+        <rect class="m-porta" x="118" y="94" width="84" height="16" rx="3"/>
+        <rect class="m-handle" x="202" y="97" width="72" height="10" rx="5"/>
+        <rect class="m-porta" x="153" y="110" width="14" height="8"/>
+        <rect id="stream" x="158" y="118" width="4" height="0" rx="1"/>
+        <path class="cup-handle" d="M203 214 q26 2 22 22 q-4 16 -27 14" fill="none"/>
+        <g clip-path="url(#cupClip)">
+          <rect id="liquid" x="110" y="260" width="100" height="0"/>
+          <rect id="crema" x="110" y="260" width="100" height="0"/>
+        </g>
+        <path class="cup" d="M113 198 L207 198 L197 264 L123 264 Z" fill="none"/>
+        <rect class="tray" x="70" y="268" width="180" height="8" rx="3"/>
+      </svg>
+    </section>
+
+    <section class="controls" aria-label="Recipe">
+      <div class="control primary">
+        <label for="grind">Grind size
+          <button type="button" class="term" data-term="grind" aria-label="What is grind size?">?</button>
+        </label>
+        <output id="grindOut" for="grind"></output>
+        <input id="grind" type="range" min="1" max="20" step="1" value="10">
+        <div class="ends"><span>Finer</span><span>Coarser</span></div>
+      </div>
+
+      <div class="control">
+        <label for="dose">Dose
+          <button type="button" class="term" data-term="dose" aria-label="What is dose?">?</button>
+        </label>
+        <output id="doseOut" for="dose"></output>
+        <input id="dose" type="range" min="14" max="22" step="0.5" value="18">
+      </div>
+
+      <div class="control">
+        <label for="yield">Target yield
+          <button type="button" class="term" data-term="yield" aria-label="What is yield?">?</button>
+        </label>
+        <output id="yieldOut" for="yield"></output>
+        <input id="yield" type="range" min="20" max="60" step="1" value="36">
+      </div>
+
+      <details class="advanced">
+        <summary>Advanced</summary>
+        <div class="control">
+          <label for="temp">Water temperature</label>
+          <output id="tempOut" for="temp"></output>
+          <input id="temp" type="range" min="88" max="96" step="1" value="93">
+        </div>
+        <label class="check"><input id="realtime" type="checkbox"> Pour in real time (otherwise 3× speed)</label>
+      </details>
+
+      <p id="termHelp" class="term-help" role="status" hidden></p>
+
+      <div class="actions">
+        <button id="pull" type="button" class="pull">Pull Shot</button>
+        <button id="reset" type="button" class="link">Reset to recipe</button>
+      </div>
+    </section>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <h2 id="verdict"></h2>
+      <dl class="numbers">
+        <div><dt>Shot time</dt><dd id="rTime"></dd></div>
+        <div><dt>Brew ratio</dt><dd id="rRatio"></dd></div>
+        <div><dt>Extraction</dt><dd id="rExt"></dd></div>
+      </dl>
+      <div class="dial" aria-hidden="true">
+        <div class="dial-track"><div class="dial-zone"></div><div id="dialMarker" class="dial-marker"></div></div>
+        <div class="ends"><span>Sour</span><span>Sweet spot</span><span>Bitter</span></div>
+      </div>
+      <p id="suggestion" class="suggestion"></p>
+    </section>
+
+    <details class="history">
+      <summary>Shot history</summary>
+      <ol id="historyList"></ol>
+      <p id="historyEmpty" class="muted">No shots yet.</p>
+      <button id="clearHistory" type="button" class="link">Clear history</button>
+    </details>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
